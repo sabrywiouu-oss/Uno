@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Uno LASMER COMMUNITY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120d26;--felt:#241a4d;--ink:#f4efff;--mute:#a79bd6;--gold:#ffc83d;--card:#1b1530;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+*{box-sizing:border-box}
+body{background:radial-gradient(120% 80% at 50% 30%,var(--felt),var(--bg));color:var(--ink);font-family:Cairo,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 18px;font-weight:800;background:var(--gold);color:#2a1d00}
+button.g{background:#ffffff1f;color:var(--ink)}
+button:disabled{opacity:.4}
+input{font:inherit;font-weight:600;padding:12px;border-radius:12px;border:2px solid #ffffff33;background:#ffffff12;color:var(--ink);width:230px;text-align:center}
+.logo{font-family:'Lilita One',Cairo,sans-serif;direction:ltr;text-align:center;line-height:1}
+.logo b{display:block;font-size:92px;color:#e5383b;-webkit-text-stroke:4px #fff;text-shadow:5px 5px 0 #f6bd16;transform:rotate(-4deg)}
+.logo span{display:block;margin-top:14px;font-size:22px;letter-spacing:.14em;color:var(--gold)}
+.page{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#pl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;width:250px}
+#pl li{background:#ffffff14;border-radius:12px;padding:8px 14px;font-weight:800}
+#code{font-family:'Lilita One',sans-serif;font-size:46px;letter-spacing:.2em;color:var(--gold);direction:ltr}
+#game{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px 8px 8px}
+[hidden]{display:none!important}
+#top{display:flex;justify-content:space-between;align-items:center;padding:0 6px}
+#top .logo b{font-size:28px;-webkit-text-stroke:2px #fff;text-shadow:2px 2px 0 #f6bd16;display:inline;transform:none}
+#top button{padding:6px 12px}
+#opps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.chip{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#ffffff14;border:2px solid transparent;font-weight:800;font-size:14px}
+.chip em{font-style:normal;background:var(--card);border:2px solid #fff;border-radius:6px;min-width:26px;text-align:center;padding:0 4px;color:#fff}
+.chip.on{border-color:var(--gold);box-shadow:0 0 14px #ffc83d88}
+#table{flex:1;display:flex;align-items:center;justify-content:center;gap:26px;min-height:0;direction:ltr}
+#ring{padding:7px;border-radius:18px;background:var(--rc,#888);transition:background .3s}
+.card{position:relative;flex:none;width:66px;height:98px;border-radius:10px;border:3px solid #fff;background:var(--c);color:#fff;font-family:'Lilita One',Cairo,sans-serif;box-shadow:0 3px 8px #0006;user-select:none}
+.card.w{background:conic-gradient(#e5383b 0 25%,#2f6fed 0 50%,#2da44e 0 75%,#f6bd16 0)}
+.card.big{width:84px;height:124px}
+.ov{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:var(--c)}
+.big .ov{font-size:44px}
+.ov::before{content:'';position:absolute;width:64%;height:80%;background:#fff;border-radius:50%;transform:rotate(-24deg)}
+.ov u{position:relative;text-decoration:none}
+.cn{position:absolute;font-style:normal;font-size:14px;line-height:1}
+.tl{top:5px;left:6px}.br{bottom:5px;right:6px;transform:rotate(180deg)}
+.back{background:var(--card);cursor:pointer}
+.back .ov{color:#fff}
+.back .ov::before{background:#e5383b}
+.back u{font-size:24px;transform:rotate(-24deg);display:block}
+#msg{text-align:center;min-height:26px;font-weight:600;color:var(--gold);padding:4px 8px}
+#bar{display:flex;justify-content:center;gap:10px;min-height:44px;margin-bottom:6px}
+#uno.on{background:#e5383b;color:#fff;animation:p .6s infinite alternate}
+@keyframes p{to{transform:scale(1.08)}}
+#hand{display:flex;direction:ltr;overflow-x:auto;padding:14px 10px 10px}
+#hand .card{margin-inline:-6px;transition:transform .15s}
+#hand .card.ok{transform:translateY(-14px);cursor:pointer}
+#hand .card.no{filter:brightness(.55)}
+#hand .card:first-child{margin-left:auto}#hand .card:last-child{margin-right:auto}
+.modal{position:fixed;inset:0;background:#000b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;z-index:5;text-align:center;padding:20px}
+.modal h2{margin:0;font-size:28px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols button{width:96px;height:96px;border-radius:18px;border:4px solid #fff}
+</style>
+</head>
+<body>
+<div class="page" id="lobby">
+  <div class="logo"><b>UNO</b><span>LASMER COMMUNITY</span></div>
+  <input id="nm" placeholder="اسمك" maxlength="12">
+  <input id="rm" placeholder="كود الغرفة" maxlength="6" style="direction:ltr;text-transform:uppercase">
+  <div class="row"><button id="join">ادخل</button><button class="g" id="make">اعمل غرفة جديدة</button></div>
+</div>
+<div class="page" id="wait" hidden>
+  <div>كود الغرفة</div><div id="code"></div>
+  <button class="g" id="share">شارك الرابط</button>
+  <ul id="pl"></ul>
+  <div class="row"><button class="g" id="bot">زيد بوت</button><button id="start">ابدا اللعبة</button></div>
+  <p id="wm" style="color:var(--mute);margin:0"></p>
+  <button class="g" id="leave1">خروج</button>
+</div>
+<div id="game" hidden>
+  <div id="top"><div class="logo"><b>UNO</b></div><span id="dir" style="font-size:26px"></span><button class="g" id="leave2">خروج</button></div>
+  <div id="opps"></div>
+  <div id="table">
+    <div class="card big back" id="deck" tabindex="0" role="button" aria-label="سحب ورقة"><b class="ov"><u>UNO</u></b></div>
+    <div id="ring"><div id="disc"></div></div>
+  </div>
+  <div id="msg"></div>
+  <div id="bar"><button id="uno">UNO!</button><button class="g" id="pass" hidden>عدّي</button></div>
+  <div id="hand"></div>
+</div>
+<div class="modal" id="pick" hidden><h2>اختار اللون</h2><div class="cols" id="cols"></div></div>
+<div class="modal" id="win" hidden><h2 id="wt"></h2><button id="again">العب مرة أخرى</button><p id="wm2" style="color:var(--mute);margin:0"></p></div>
+<script>
+const COL={r:'#e5383b',y:'#f6bd16',g:'#2da44e',b:'#2f6fed'};
+const SYM={s:'⊘',r:'⇄',d:'+2',w:'★',f:'+4'};
+const $=id=>document.getElementById(id);
+let ws,S,pend=-1;
+const tx=o=>ws&&ws.readyState===1&&ws.send(JSON.stringify(o));
+function conn(room){
+  const nm=$('nm').value.trim()||'لاعب';localStorage.setItem('unoName',nm);
+  ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);
+  ws.onopen=()=>tx({t:'join',room,name:nm});
+  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.err){alert(m.err);ws.close();return}S=m;render()};
+  ws.onclose=()=>{S=null;['wait','game','win','pick'].forEach(i=>$(i).hidden=true);$('lobby').hidden=false};
+}
+function cardHTML(c,cls=''){const s=SYM[c.v]||c.v;return `<div class="card ${c.c==='w'?'w ':''}${cls}" style="--c:${COL[c.c]||'#1b1530'}"><i class="cn tl">${s}</i><b class="ov"><u>${s}</u></b><i class="cn br">${s}</i></div>`}
+const can=c=>c.c==='w'||c.c===S.color||c.v===S.top.v;
+function render(){
+  $('lobby').hidden=true;const host=S.me===0;
+  if(!S.started){
+    $('wait').hidden=false;$('game').hidden=true;$('win').hidden=true;
+    $('code').textContent=S.code;
+    $('pl').innerHTML=S.players.map((p,i)=>`<li>${i===0?'👑 ':''}${p.name}${p.bot?' (بوت)':''}</li>`).join('');
+    $('bot').hidden=!host||S.players.length>=6;$('start').hidden=!host;$('start').disabled=S.players.length<2;
+    $('wm').textContent=host?'زيد بوتات ولا استنى صحابك، وبعد ابدا':'استنى المضيف باش يبدا اللعبة';
+    return;
+  }
+  $('wait').hidden=true;$('game').hidden=false;
+  const mine=S.cur===S.me&&!S.over;
+  $('opps').innerHTML=S.players.map((p,i)=>i===S.me?'':`<div class="chip ${S.cur===i?'on':''}">${p.name}<em>${p.n}</em></div>`).join('');
+  $('disc').innerHTML=cardHTML(S.top,'big');
+  $('ring').style.setProperty('--rc',COL[S.color]);
+  $('dir').textContent=S.dir>0?'↻':'↺';
+  $('msg').textContent=(S.msg||'')+(mine?(S.msg?' | ':'')+'دورك!':'');
+  $('hand').innerHTML=S.hand.map((c,i)=>cardHTML(c,(mine&&can(c)&&(S.drawn<0||S.drawn===i)?'ok':'no')+'" data-i="'+i)).join('');
+  $('uno').className=S.uno?'on':'';$('uno').hidden=!(S.hand.length<=2&&mine);
+  $('pass').hidden=S.drawn<0;
+  $('win').hidden=!S.over;
+  if(S.over){$('wt').textContent=S.winner===S.players[S.me].name?'ربحت! 🎉':S.winner+' ربح';$('again').hidden=!host;$('wm2').textContent=host?'':'استنى المضيف باش يعاود اللعبة'}
+}
+$('hand').onclick=e=>{const el=e.target.closest('.card');if(!el||!S||S.cur!==S.me||S.over)return;const i=+el.dataset.i,c=S.hand[i];if(!can(c)||(S.drawn>=0&&S.drawn!==i))return;if(c.c==='w'){pend=i;$('pick').hidden=false}else tx({t:'play',i})};
+const dr=()=>S&&S.cur===S.me&&!S.over&&S.drawn<0&&tx({t:'draw'});
+$('deck').onclick=dr;$('deck').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')dr()};
+$('pass').onclick=()=>tx({t:'pass'});
+$('uno').onclick=()=>tx({t:'uno'});
+$('cols').innerHTML=Object.keys(COL).map(k=>`<button data-k="${k}" style="background:${COL[k]}" aria-label="${k}"></button>`).join('');
+$('cols').onclick=e=>{const k=e.target.dataset.k;if(!k)return;$('pick').hidden=true;tx({t:'play',i:pend,col:k})};
+$('bot').onclick=()=>tx({t:'bot'});
+$('start').onclick=()=>tx({t:'start'});
+$('again').onclick=()=>tx({t:'start'});
+['leave1','leave2'].forEach(i=>$(i).onclick=()=>ws&&ws.close());
+$('join').onclick=()=>{const r=$('rm').value.trim();if(r)conn(r);else $('rm').focus()};
+$('make').onclick=()=>{const r=Math.random().toString(36).slice(2,6).toUpperCase();$('rm').value=r;conn(r)};
+$('share').onclick=async()=>{const u=location.origin+'/?r='+S.code;try{if(navigator.share)await navigator.share({title:'Uno LASMER COMMUNITY',text:'تعالى نلعبو UNO!',url:u});else{await navigator.clipboard.writeText(u);$('share').textContent='تنسخ الرابط ✓'}}catch(e){}};
+try{$('nm').value=localStorage.getItem('unoName')||''}catch(e){}
+const q=new URLSearchParams(location.search).get('r');if(q)$('rm').value=q.toUpperCase();
+</script>
+</body>
+</html>
